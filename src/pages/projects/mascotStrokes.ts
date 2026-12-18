@@ -69,7 +69,7 @@ export const SWOOSH: number[][] = [
   [604, 197],
 ];
 
-export const PIDS = ['p1', 'p2', 'p3'] as const;
+export const PIDS = ['p1', 'p2', 'p3', 'p4'] as const;
 export type ProjectMarkId = (typeof PIDS)[number];
 export const MAXTAGS = 4;
 

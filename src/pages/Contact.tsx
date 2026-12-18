@@ -1,4 +1,4 @@
-import backgroundPhoto from '../assets/contact/background.jpg';
+import backgroundPhoto from '../assets/contact/background.webp';
 import { useLang } from '../shell/LangContext';
 import Dock from './contact/Dock';
 import './contact/contact.css';

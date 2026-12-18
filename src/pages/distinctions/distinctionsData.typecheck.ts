@@ -7,7 +7,7 @@
 // This file IS included in the app project and is never imported anywhere,
 // so Vite/Vitest never bundle or execute it.
 //
-// Runtime coverage (every real id is one of the 9, non-empty localized
+// Runtime coverage (every real id is one of the 11, non-empty localized
 // fields) lives in `distinctionsData.test.ts`.
 import type { CertId } from './distinctionsData';
 
@@ -16,7 +16,7 @@ import type { CertId } from './distinctionsData';
 // `pnpm typecheck`: TS2322 "not-a-real-cert is not assignable to CertId" (the
 // genuine-RED technique here, since the pre-Phase-4.2 file didn't exist to
 // `git show HEAD:` back to -- there's nothing to temporarily revert to).
-// @ts-expect-error -- "not-a-real-cert" is not one of the 9 CertId literals
+// @ts-expect-error -- "not-a-real-cert" is not one of the 11 CertId literals
 export const invalidId: CertId = 'not-a-real-cert';
 
 // Every real id is a valid CertId (sanity check the union actually contains
@@ -32,4 +32,6 @@ export const validIds: CertId[] = [
   'ai',
   'aiinit',
   'propadeutic',
+  'intel',
+  'proulex',
 ];

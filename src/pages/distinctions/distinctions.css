@@ -130,17 +130,6 @@
   opacity: 0.66;
 }
 
-.distinctions-label--eye {
-  display: block;
-}
-
-.distinctions-eye-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform-origin: 50% 58%;
-}
-
 /* Note on prefers-reduced-motion: the Voronoi field's own breathing and the
    doodle's per-frame boil are both driven imperatively in JS
    (VoronoiCellField.tsx short-circuits the rAF loop entirely under reduced
@@ -238,23 +227,30 @@
   object-fit: contain;
 }
 
+/* Pinned to the bottom edge, clear of the eye: centered on top of it, the
+   red iris sat behind the caption and failed contrast once two certs (Intel,
+   PROULEX) shipped without a scan. */
 .distinctions-modal__placeholder-text {
-  position: relative;
+  position: absolute;
   z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 10px;
   margin: 0;
-  padding: 8px 16px;
+  padding: 0 16px;
+  text-align: center;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(20, 21, 15, 0.6);
+  color: rgba(20, 21, 15, 0.82);
 }
 
 .distinctions-modal__eye {
   position: absolute;
   inset: 0;
-  width: 46%;
-  min-width: 180px;
+  width: 34%;
+  min-width: 150px;
   margin: auto;
   overflow: visible;
 }

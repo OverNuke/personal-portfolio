@@ -197,7 +197,8 @@
 
 .contact-dock__card {
   --card-ink: var(--color-ink, #14150f);
-  --card-index-color: rgba(20, 21, 15, 0.5);
+  /* 0.5 measured 3.36:1 on paper (Lighthouse, 2026-12-18); 0.64 gives ~5.2:1. */
+  --card-index-color: rgba(20, 21, 15, 0.64);
   --card-detail-color: rgba(20, 21, 15, 0.72);
   --card-divider-color: rgba(20, 21, 15, 0.22);
   --card-cta-color: rgba(20, 21, 15, 0.6);

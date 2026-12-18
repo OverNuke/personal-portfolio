@@ -32,12 +32,18 @@ const MEASURES: Record<string, ProjectMeasure> = {
     photo: rect(840, 394, 210, 210),
     title: rect(1108, 400, 220, 30),
     note: rect(820, 672, 200, 40),
-    tags: [rect(1108, 536, 60, 26)],
+    tags: [rect(1108, 812, 60, 26)],
+  },
+  p4: {
+    photo: rect(1123, 118, 160, 160),
+    title: rect(1108, 360, 200, 30),
+    note: rect(950, 190, 140, 40),
+    tags: [rect(1108, 530, 60, 26)],
   },
 };
 
-const HOVER = { p1: 0.8, p2: 0.2, p3: 0 };
-const IDLE = { p1: 0, p2: 0, p3: 0 };
+const HOVER = { p1: 0.8, p2: 0.2, p3: 0, p4: 0 };
+const IDLE = { p1: 0, p2: 0, p3: 0, p4: 0 };
 const BLUE = '#586a30';
 const HOT = '#c9351d';
 

@@ -156,8 +156,8 @@ describe('computeCellGeometry — approval test anchored to the shipped 900px la
     { id: 'ai', cx: 1289.224, cy: 487.454, area: 81495.991 },
     { id: 'toefl', cx: 272.004, cy: 783.13, area: 96612.118 },
     { id: 'aiinit', cx: 686.034, cy: 769.579, area: 77170.927 },
-    { id: 'count', cx: 1007.071, cy: 752.026, area: 77635.405 },
-    { id: 'span', cx: 1292.015, cy: 763.752, area: 63475.337 },
+    { id: 'intel', cx: 1007.071, cy: 752.026, area: 77635.405 },
+    { id: 'proulex', cx: 1292.015, cy: 763.752, area: 63475.337 },
   ];
 
   it('reproduces the pre-refactor cx/cy/area for all 12 cells at height=900px within 0.05px/px^2', () => {

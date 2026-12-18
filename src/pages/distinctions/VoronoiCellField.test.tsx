@@ -102,13 +102,13 @@ describe('VoronoiCellField molecular doodle wiring', () => {
     expect(raf).not.toHaveBeenCalled();
   });
 
-  it('the doodles add no interactive element: still exactly the 9 certificate cells are buttons and tab stops', () => {
+  it('the doodles add no interactive element: still exactly the 11 certificate cells are buttons and tab stops', () => {
     stubs.setHeight(900);
     const { container } = renderField();
-    expect(within(container).getAllByRole('button')).toHaveLength(9);
+    expect(within(container).getAllByRole('button')).toHaveLength(11);
     const svg = container.querySelector('svg[aria-hidden="true"]') as SVGSVGElement;
     expect(svg.querySelectorAll('[tabindex]')).toHaveLength(0);
-    expect(container.querySelectorAll('[tabindex="0"]')).toHaveLength(9);
+    expect(container.querySelectorAll('[tabindex="0"]')).toHaveLength(11);
   });
 
   it('motion on: one shared rAF loop redraws the molecular doodles on every new boil frame', () => {

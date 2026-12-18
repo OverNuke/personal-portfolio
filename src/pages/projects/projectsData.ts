@@ -30,8 +30,9 @@ import type { Localized } from '../../i18n/types';
 import barbershopPhoto from '../../assets/plates/projects/barbershop/user.png';
 import acopiatechPhoto from '../../assets/plates/projects/acopiatech/main.png';
 import odooPhoto from '../../assets/plates/projects/odoo/access.png';
+import ariadnaPhoto from '../../assets/plates/projects/ariadna/review.webp';
 
-export type ProjectMarkId = 'p1' | 'p2' | 'p3';
+export type ProjectMarkId = 'p1' | 'p2' | 'p3' | 'p4';
 
 export interface ProjectRepo {
   href: string;
@@ -172,9 +173,57 @@ export const PROJECTS: ProjectData[] = [
         en: 'We actually did it! Got third place in the ANFECA 2025!',
         es: '¡Lo logramos! Tercer lugar en ANFECA 2025',
       },
-      left: 952,
+      left: 930,
       top: 142,
       width: 170,
+    },
+  },
+  {
+    id: 'p4',
+    name: 'ariadna',
+    metaLine: { en: 'ai agent · 2026', es: 'agente de IA · 2026' },
+    photo: ariadnaPhoto,
+    photoAlt: {
+      en: 'Ariadna draft-review screen where IT approves or rejects a ticket',
+      es: 'Pantalla de revisión de borrador de Ariadna, donde TI aprueba o rechaza un ticket',
+    },
+    rotation: 1.8,
+    lift: 9,
+    cardZIndex: 8,
+    photoSize: 160,
+    cardWidth: 196,
+    left: 1108,
+    top: 112,
+    eyebrowIndex: '03',
+    eyebrowLabel: { en: 'ai agent', es: 'agente IA' },
+    title: { en: 'Ariadna', es: 'Ariadna' },
+    titleFontSize: 30,
+    description: {
+      en: 'IT help-desk agent on Cloud Run: free-text requests become classified ITIL tickets, and a person approves every one.',
+      es: 'Agente de mesa de ayuda de TI en Cloud Run: las solicitudes en texto libre se vuelven tickets ITIL clasificados y una persona aprueba cada uno.',
+    },
+    descriptionFontSize: 13.5,
+    copyLeft: 1108,
+    copyTop: 360,
+    copyWidth: 250,
+    tags: ['Python', 'LangGraph', 'Gemini', 'MCP'],
+    tagsLeft: 1108,
+    tagsTop: 530,
+    tagsWidth: 250,
+    repo: {
+      href: 'https://github.com/OverNuke/Intel-Project-Module-04',
+      left: 1108,
+      top: 608,
+      hoverRadius: '58% 42% 60% 40% / 42% 58% 42% 58%',
+    },
+    annotation: {
+      text: {
+        en: 'Priority is computed in code, the model can’t write: IT approves every ticket',
+        es: 'La prioridad se calcula en código y el modelo no escribe: TI aprueba cada ticket',
+      },
+      left: 950,
+      top: 190,
+      width: 140,
     },
   },
   {
@@ -193,9 +242,9 @@ export const PROJECTS: ProjectData[] = [
     cardWidth: 250,
     left: 820,
     top: 372,
-    eyebrowIndex: '03',
+    eyebrowIndex: '04',
     eyebrowLabel: { en: 'module', es: 'módulo' },
-    title: { en: 'Odoo Custom Module', es: 'Módulo Personalizado de Odoo' },
+    title: { en: 'Odoo Custom Module', es: 'Módulo de Odoo' },
     titleFontSize: 30,
     description: {
       en: 'Document management module built for a local company, folded into their existing ERP.',
@@ -203,10 +252,11 @@ export const PROJECTS: ProjectData[] = [
     },
     descriptionFontSize: 13.5,
     copyLeft: 1108,
-    copyTop: 400,
+    copyTop: 680,
     copyWidth: 250,
     tags: ['Odoo', 'Python', 'PostgreSQL'],
     tagsLeft: 1108,
+    // (Ariadna moved the copy block to 668; tagsTop/privateLabel below follow it.)
     // 565 = 558.125 (es description's real rendered bottom edge at this
     // column's 250px width, measured live via Playwright -- the es TITLE
     // "Módulo Personalizado de Odoo" wraps to 2 lines here, not the
@@ -220,9 +270,9 @@ export const PROJECTS: ProjectData[] = [
     // measurement, left untouched). privateLabel.top (606) still clears the
     // new tags row with ~13px to spare. Change `profile-acrostic-i18n`,
     // batch 6b.
-    tagsTop: 565,
+    tagsTop: 812,
     tagsWidth: 250,
-    privateLabel: { left: 1108, top: 606, width: 250 },
+    privateLabel: { left: 1108, top: 854, width: 250 },
     annotation: {
       text: {
         en: 'Giving maintenance and new features to a private codebase, with no public repository',

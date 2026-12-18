@@ -31,8 +31,7 @@
 // 1100/1400px by molecularDoodles.test.ts against the real cell geometry +
 // label sizing; (2) never crowd the primary mascot, the spores' drift areas
 // or the title spark -- they stay light decoration, the mascot and spores
-// remain the focal doodles; (3) never sit on the two decorative eye cells'
-// images.
+// remain the focal doodles.
 import { perturbPoints, smooth } from './strokeMath';
 import { ambientY } from './voronoi';
 import type { DoodlePath } from './doodleStrokes';

@@ -69,9 +69,11 @@ decoded template) from 12 seed points, each with its own weight in px²
 (**Corrected 2026-09-21, Phase 11 close-out:** this was miscounted as "11
 seed points" in the prior version of this doc — the decoded `CELLS` array,
 verified again against `src/pages/distinctions/voronoi.ts`'s `RAW_SEEDS`,
-has 12 entries: 1 `title` cell, the 9 real certification cells, and 2
-non-interactive decorative cells, `count`/`span`, not covered by the "9
-certifications" figure elsewhere in this doc set). Bigger weight → bigger
+has 12 entries: 1 `title` cell and the real certification cells.
+**Updated 2026-12-18:** the mockup's two decorative "colony eye" cells
+(`count`/`span`) were retired and their seeds now hold the Intel and PROULEX
+certificates (`intel`/`proulex`), so the colony is 1 `title` + 11 certification
+cells; the 9-cert wording elsewhere in this doc set predates this). Bigger weight → bigger
 cell. The largest weighted seeds (`title: 30000`, `anfeca: 15000`) get the
 most visual territory; a one-off online-course cert (`aiinit: 8500`) gets
 the least. Cells gently "breathe" (sinusoidal position + weight jitter) and

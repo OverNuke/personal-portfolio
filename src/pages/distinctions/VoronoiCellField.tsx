@@ -9,13 +9,12 @@
 // useCardHover.ts: a per-frame breathing/hover-grow/doodle-boil loop has no
 // business going through React's render cycle).
 //
-// Every one of the 9 real certification cells is a REAL interactive
+// Every one of the 11 real certification cells is a REAL interactive
 // target, ported attribute-for-attribute from the decoded template's own
 // `<path role="{{c.role}}" tabindex="{{c.tab}}" aria-label="{{c.aria}}"
 // onMouseEnter/onMouseLeave/onFocus/onBlur/onClick onKeyDown="{{keyOpen}}">`
 // (docs/_decoded/distinction-section-v4-standalone/template.html line 395;
-// docs/04, docs/05). The 3 non-interactive cells (title, and the two
-// decorative "colony eye" cells `count`/`span`) get `role="presentation"
+// docs/04, docs/05). The one non-interactive cell (the title) gets `role="presentation"
 // tabIndex={-1}`, matching the decoded `renderVals()`'s own
 // `interactive = c.kind === 'rec'` gate exactly.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -41,9 +40,6 @@ import { CERTIFICATIONS_BY_ID } from './distinctionsData';
 import { computeLabelSizing } from './labelSizing';
 import { buildAllDoodleStrokes } from './doodleFrame';
 import DoodleLayer from './DoodleLayer';
-import { blink } from './strokeMath';
-import eyeLeftPaper from '../../assets/doodle/eye-left-paper.png';
-import eyeRight from '../../assets/doodle/eye-right.png';
 
 const PAPER = '#f4f1e6';
 const INK = '#14150f';
@@ -51,18 +47,6 @@ const ACCENT = '#586a30';
 // App-shell override (docs/01/docs/02): `#e0452b`, not the standalone
 // default `#2b39c7`.
 const DOODLE_COLOR = '#e0452b';
-
-/** `count`/`span` are the two decorative "colony eye" cells -- carry no
- *  certification data, so (per the same reasoning docs/05 applies to the
- *  crayon mascot) they're treated as a fully decorative subtree: unlike the
- *  decoded source's own bare `role="presentation" tabindex="-1"`, this port
- *  also adds `aria-hidden` to their label wrapper, since nothing about them
- *  is informational -- explicit, disclosed extension of the pattern, not a
- *  literal decoded attribute. */
-const EYE_CELL_IMAGES: Record<string, string> = {
-  count: eyeLeftPaper,
-  span: eyeRight,
-};
 
 function mixColor(a: string, b: string, t: number): string {
   const parse = (hex: string) => [
@@ -73,10 +57,6 @@ function mixColor(a: string, b: string, t: number): string {
   const A = parse(a);
   const B = parse(b);
   return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`;
-}
-
-function clamp(min: number, max: number, value: number): number {
-  return Math.min(max, Math.max(min, value));
 }
 
 /** SVG cell paths are the trigger elements here, not HTML nodes -- both
@@ -101,13 +81,11 @@ function VoronoiCellField({ onOpenCell }: VoronoiCellFieldProps) {
   const cellPathRefs = useRef(new Map<string, SVGPathElement>());
   const doodlePathRefs = useRef(new Map<string, SVGPathElement>());
   const labelRefs = useRef(new Map<string, HTMLDivElement>());
-  const eyeImgRefs = useRef(new Map<string, HTMLImageElement>());
 
   const hoverIdRef = useRef<string | null>(null);
   const hoverValuesRef = useRef<Record<string, number>>(
     Object.fromEntries(CERT_CELL_IDS.map((id) => [id, 0])),
   );
-  const pointerRef = useRef<{ x: number; y: number } | null>(null);
 
   // Section height is no longer the fixed STAGE_HEIGHT=900 constant that
   // voronoi.ts used to export -- once the shell reflows to fluid content
@@ -162,20 +140,13 @@ function VoronoiCellField({ onOpenCell }: VoronoiCellFieldProps) {
         roundness: DEFAULT_ROUNDNESS,
       });
 
-      const container = containerRef.current;
-      const rect = container ? container.getBoundingClientRect() : null;
-      const scale =
-        rect && container && container.offsetWidth ? rect.width / container.offsetWidth : 1;
-      const k = jitterOn ? blink(t) : 1;
-
       cells.forEach((cell) => {
         const h = hoverValuesRef.current[cell.id] ?? 0;
 
         const pathNode = cellPathRefs.current.get(cell.id);
         if (pathNode) {
           pathNode.setAttribute('d', cell.d);
-          if (cell.kind === 'accent') pathNode.setAttribute('fill', ACCENT);
-          else if (cell.kind === 'rec')
+          if (cell.kind === 'rec')
             pathNode.setAttribute('fill', h > 0.02 ? mixColor(PAPER, ACCENT, h) : PAPER);
           else pathNode.setAttribute('fill', PAPER);
         }
@@ -186,17 +157,6 @@ function VoronoiCellField({ onOpenCell }: VoronoiCellFieldProps) {
           labelNode.style.top = `${cell.cy}px`;
           labelNode.style.transform = `translate(-50%, -50%) scale(${(1 + h * 0.05).toFixed(3)})`;
           if (cell.kind === 'rec') labelNode.style.color = h > 0.5 ? '#f6f4ea' : INK;
-        }
-
-        const eyeImg = eyeImgRefs.current.get(cell.id);
-        if (eyeImg) {
-          let dx = 0;
-          let dy = 0;
-          if (rect && pointerRef.current) {
-            dx = clamp(-10, 10, ((pointerRef.current.x - rect.left) / scale - cell.cx) / 24);
-            dy = clamp(-7, 7, ((pointerRef.current.y - rect.top) / scale - cell.cy) / 28);
-          }
-          eyeImg.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scaleY(${k.toFixed(3)})`;
         }
       });
 
@@ -237,7 +197,7 @@ function VoronoiCellField({ onOpenCell }: VoronoiCellFieldProps) {
     paint(reducedMotion ? 0 : (performance.now() - start) / 1000, !reducedMotion);
 
     if (reducedMotion) {
-      // No continuous rAF loop, no pointermove listener -- cells settle to
+      // No continuous rAF loop -- cells settle to
       // their resting (non-jittered) shape and the doodle is pinned to a
       // single static pose (docs/05). Hover-driven cell growth and the
       // mascot's arrow-aim still react to real hover/focus events (see the
@@ -247,20 +207,10 @@ function VoronoiCellField({ onOpenCell }: VoronoiCellFieldProps) {
 
     // Off-screen (W8): keep the last pose, schedule nothing, listen to nothing.
     if (!visible) {
-      pointerRef.current = null; // a stale position would mis-aim the mascot on resume
       return;
     }
 
     let raf = 0;
-
-    function handlePointerMove(event: PointerEvent) {
-      pointerRef.current = { x: event.clientX, y: event.clientY };
-    }
-    function handlePointerLeave() {
-      pointerRef.current = null;
-    }
-    container.addEventListener('pointermove', handlePointerMove);
-    container.addEventListener('pointerleave', handlePointerLeave);
 
     function tick(now: number) {
       raf = requestAnimationFrame(tick);
@@ -276,8 +226,6 @@ function VoronoiCellField({ onOpenCell }: VoronoiCellFieldProps) {
 
     return () => {
       cancelAnimationFrame(raf);
-      container.removeEventListener('pointermove', handlePointerMove);
-      container.removeEventListener('pointerleave', handlePointerLeave);
     };
   }, [paint, reducedMotion, visible]);
 
@@ -405,27 +353,6 @@ function VoronoiCellField({ onOpenCell }: VoronoiCellFieldProps) {
             </div>
           );
         })}
-
-        {(['count', 'span'] as const).map((id) => (
-          <div
-            key={id}
-            ref={(el) => {
-              if (el) labelRefs.current.set(id, el);
-            }}
-            className="distinctions-label distinctions-label--eye"
-            style={{ width: labelSizing[id]?.width }}
-            aria-hidden="true"
-          >
-            <img
-              ref={(el) => {
-                if (el) eyeImgRefs.current.set(id, el);
-              }}
-              src={EYE_CELL_IMAGES[id]}
-              alt=""
-              className="distinctions-eye-img"
-            />
-          </div>
-        ))}
       </div>
 
       <DoodleLayer height={height} pathRefs={doodlePathRefs} />

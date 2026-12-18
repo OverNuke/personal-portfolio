@@ -20,8 +20,8 @@ describe('computeLabelSizing (approval, captured from the pre-extraction inline 
       ai: { width: 211, fontSize: 21 },
       toefl: { width: 230, fontSize: 23 },
       aiinit: { width: 206, fontSize: 21 },
-      count: { width: 265, fontSize: 21 },
-      span: { width: 239, fontSize: 19 },
+      intel: { width: 206, fontSize: 21 },
+      proulex: { width: 186, fontSize: 19 },
     });
   });
 
@@ -30,14 +30,14 @@ describe('computeLabelSizing (approval, captured from the pre-extraction inline 
     expect(s.title).toEqual({ width: 269, fontSize: 27 });
     expect(s.anfeca).toEqual({ width: 218, fontSize: 22 });
     expect(s.aiinit).toEqual({ width: 179, fontSize: 18 });
-    expect(s.span).toEqual({ width: 208, fontSize: 16 });
+    expect(s.proulex).toEqual({ width: 162, fontSize: 16 });
   });
 
   it('1400px: tall cells give wider labels, with the type clamped at 27', () => {
     const s = computeLabelSizing(1400);
     expect(s.title).toEqual({ width: 330, fontSize: 27 });
     expect(s.exaver).toEqual({ width: 319, fontSize: 27 });
-    expect(s.count).toEqual({ width: 339, fontSize: 26 });
+    expect(s.intel).toEqual({ width: 264, fontSize: 26 });
     expect(s.aiinit).toEqual({ width: 259, fontSize: 26 });
   });
 });

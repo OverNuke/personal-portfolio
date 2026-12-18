@@ -30,10 +30,9 @@ export function computeLabelSizing(height: number): Record<string, LabelSize> {
   });
   const sizing: Record<string, LabelSize> = {};
   restCells.forEach((cell) => {
-    const isEye = cell.id === 'count' || cell.id === 'span';
     const s = Math.sqrt(cell.area || 10000);
-    const widthFactor = isEye ? 0.95 : 0.74;
-    const width = Math.round(clamp(120, isEye ? 400 : 330, s * widthFactor));
+    const widthFactor = 0.74;
+    const width = Math.round(clamp(120, 330, s * widthFactor));
     const fontSize = Math.round(clamp(15, 27, s / 13.5));
     sizing[cell.id] = { width, fontSize };
   });

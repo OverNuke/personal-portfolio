@@ -33,7 +33,7 @@ import aiScan from '../../assets/plates/certificates/ai.png';
 import aiInitScan from '../../assets/plates/certificates/aiinit.png';
 import propadeuticScan from '../../assets/plates/certificates/propadeutic.png';
 
-/** The 9 real certification ids -- a closed union (Phase 4.2) so a typo in a
+/** The 11 real certification ids -- a closed union (Phase 4.2) so a typo in a
  *  new cert's id, or a stale id at a call site, is a compile error rather
  *  than a silent `undefined` lookup. See `distinctionsData.typecheck.ts` for
  *  the compile-time proof (tsconfig excludes `*.test.ts` from `tsc -b`, per
@@ -49,7 +49,9 @@ export type CertId =
   | 'powerbi'
   | 'ai'
   | 'aiinit'
-  | 'propadeutic';
+  | 'propadeutic'
+  | 'intel'
+  | 'proulex';
 
 export interface CertCell {
   id: CertId;
@@ -187,6 +189,38 @@ export const CERTIFICATIONS: CertCell[] = [
     labelMeta: { en: 'TecNM · CCPIA · 2026', es: 'TecNM · CCPIA · 2026' },
     lightboxMeta: { en: 'TecNM · CCPIA · 2026', es: 'TecNM · CCPIA · 2026' },
     certificateImage: propadeuticScan,
+  },
+  // 10 and 11: added 2026-12-18 from the CV (Kevin_Frias_CV_EN_V5). Both PDFs
+  // are still pending, so `certificateImage` is deliberately omitted -- the
+  // lightbox shows its "scan not yet available" state. Drop
+  // `intel.png` / `proulex.png` into src/assets/plates/certificates/, import
+  // them above, and remove the ids from SCANLESS_ALLOW_LIST in the data test.
+  // They took over the seeds of the two decorative "colony eye" cells.
+  {
+    id: 'intel',
+    number: '10',
+    title: {
+      en: 'AI for Future Workforce: Intro to GenAI',
+      es: 'IA para la Fuerza Laboral: Intro a GenAI',
+    },
+    labelMeta: { en: 'Intel · CCPIA · 2026', es: 'Intel · CCPIA · 2026' },
+    lightboxMeta: {
+      en: 'Intel · Public AI Training Center · 2026',
+      es: 'Intel · Centro Público de Capacitación en IA · 2026',
+    },
+  },
+  {
+    id: 'proulex',
+    number: '11',
+    title: {
+      en: 'English for Employability, B1+',
+      es: 'Inglés para la Empleabilidad, B1+',
+    },
+    labelMeta: { en: 'PROULEX · UDG · 2026', es: 'PROULEX · UDG · 2026' },
+    lightboxMeta: {
+      en: 'PROULEX · Universidad de Guadalajara · 2026 · IT & Business focus',
+      es: 'PROULEX · Universidad de Guadalajara · 2026 · enfoque en TI y negocios',
+    },
   },
 ];
 

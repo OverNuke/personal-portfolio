@@ -150,16 +150,23 @@ black canvas, with a bright-weighted 24-colour palette (see the note below).
 > `max-width: 640px` rules (one recorded exception to the fixed-design-width
 > rule).
 
+> **Updated 2026-12-18:** `intel` (`AI for Future Workforce: Intro to GenAI`, 2026) and `proulex` (`English for Employability, B1+`, PROULEX/UDG, 2026)
+> were added from the CV **without scans** (PDFs not received yet); they open
+> the lightbox's "scan not yet available" state. When the PDFs arrive, add
+> `src/assets/plates/certificates/intel.png` / `proulex.png`, wire them in
+> `distinctionsData.ts`, and empty the allow-list in `distinctionsData.test.ts`.
+
 ## Project photos (`src/assets/plates/projects/`)
 
 Pre-existing, verified against mockup content — not re-extracted. One
 subfolder per project card referenced by Projects' polaroid stack.
 
-| Folder        | Files                                      | Origin                                        |
-| ------------- | ------------------------------------------ | --------------------------------------------- |
-| `acopiatech/` | `main.png`, `pickup.png`, `profile.png`    | pre-existing, verified against mockup content |
-| `barbershop/` | `notification.png`, `test.png`, `user.png` | pre-existing, verified against mockup content |
-| `odoo/`       | `access.png`, `info.png`, `trash.png`      | pre-existing, verified against mockup content |
+| Folder        | Files                                      | Origin                                                                                                                                                                               |
+| ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `acopiatech/` | `main.png`, `pickup.png`, `profile.png`    | pre-existing, verified against mockup content                                                                                                                                        |
+| `barbershop/` | `notification.png`, `test.png`, `user.png` | pre-existing, verified against mockup content                                                                                                                                        |
+| `odoo/`       | `access.png`, `info.png`, `trash.png`      | pre-existing, verified against mockup content                                                                                                                                        |
+| `ariadna/`    | `review.webp`                              | owner screenshot (2026-12-18) of the TI draft-review modal, synthetic data; full-size source kept at `raw/projects/ariadna/review.png`, resized to 640px wide for the 160px polaroid |
 
 ## Portrait / profile photos (`src/assets/plates/portrait/`)
 
@@ -180,6 +187,10 @@ the Profile screen's chamber panels and Contact's figure treatment.
 
 ## Doodle / decorative (`src/assets/doodle/`)
 
+> **Updated 2026-12-18:** `eye-left-paper.png` and `eye-right.png` (1.2 MB and
+> 1.1 MB) were deleted with the two decorative colony-eye cells they filled;
+> only `eye-left.png` remains. Recover the others from git history if needed.
+
 Pre-existing, verified against mockup content — not re-extracted. Cross-checked
 pixel-for-pixel against the Distinctions lightbox's eye doodles:
 `docs/_decoded/distinction-section-v4-standalone/assets/3ab712c2-87f8-4b1a-a3a5-e43046d8dab4.png`
@@ -199,10 +210,10 @@ new doodle assets exist in the decoded manifest beyond these two.
 Net-new extraction — this asset did not exist anywhere in the repo before
 this pass.
 
-| File                     | Origin                                                                   | Notes                                                                                                                                                                                                                                                                                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `background.jpg`         | `contact-section-v2-standalone` / `31d70d56-bfd5-4a7e-aaa1-d379268b3469` | Full-bleed background photo behind the Contact screen's dock. Rendered dimmed in the mockup via `filter: grayscale(1) contrast(1.32) brightness(.52)` plus two gradient overlays — the source file itself is a full-color illustration; apply the same filter/gradient treatment in the component rather than pre-processing the file, so the effect stays tunable. |
-| `Whatsapp_contact.jpeg`  | Owner-supplied, 2026-09-27 — not from a decoded mockup manifest          | Real WhatsApp QR code for the Contact dock's WhatsApp card (`channels.ts`'s `qrImage`), replacing the empty `qrPlaceholder` box the mockup shipped with no asset for.                                                                                                                                                                                              |
+| File                    | Origin                                                                   | Notes                                                                                                                                                                                                                                                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `background.webp`       | `contact-section-v2-standalone` / `31d70d56-bfd5-4a7e-aaa1-d379268b3469` | Full-bleed background photo behind the Contact screen's dock. Rendered dimmed in the mockup via `filter: grayscale(1) contrast(1.32) brightness(.52)` plus two gradient overlays — the source file itself is a full-color illustration; apply the same filter/gradient treatment in the component rather than pre-processing the file, so the effect stays tunable. |
+| `Whatsapp_contact.jpeg` | Owner-supplied, 2026-09-27 — not from a decoded mockup manifest          | Real WhatsApp QR code for the Contact dock's WhatsApp card (`channels.ts`'s `qrImage`), replacing the empty `qrPlaceholder` box the mockup shipped with no asset for.                                                                                                                                                                                               |
 
 ## Assets checked and confirmed to not need extraction
 

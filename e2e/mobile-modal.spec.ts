@@ -17,7 +17,7 @@ import type { Locator, Page } from '@playwright/test';
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1280, height: 900 };
 /** Cells that may still lack a scan (the placeholder branch); any that has one is skipped. */
-const MAYBE_PLACEHOLDER = ['aiinit', 'powerbi', 'ai', 'propadeutic'];
+const MAYBE_PLACEHOLDER = ['intel', 'proulex', 'aiinit', 'powerbi', 'ai', 'propadeutic'];
 
 test.use({ reducedMotion: 'no-preference' });
 

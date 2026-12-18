@@ -104,8 +104,8 @@ const RAW_SEEDS: Array<Omit<CellSeed, 'phase' | 'yFraction'> & { y: number }> = 
   { id: 'ai', kind: 'rec', x: 1305, y: 470, w: 8500 },
   { id: 'toefl', kind: 'rec', x: 320, y: 795, w: 9000 },
   { id: 'aiinit', kind: 'rec', x: 690, y: 800, w: 8500 },
-  { id: 'count', kind: 'accent', x: 1010, y: 780, w: 7000 },
-  { id: 'span', kind: 'meta', x: 1300, y: 800, w: 6500 },
+  { id: 'intel', kind: 'rec', x: 1010, y: 780, w: 7000 },
+  { id: 'proulex', kind: 'rec', x: 1300, y: 800, w: 6500 },
 ];
 
 export const CELL_SEEDS: CellSeed[] = RAW_SEEDS.map(({ y, ...seed }, index) => ({

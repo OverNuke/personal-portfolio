@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { CERTIFICATIONS, CERTIFICATIONS_BY_ID } from './distinctionsData';
 
 // Cells that legitimately have no scan and open ScanModal's honest "scan not
-// yet available" placeholder. Empty since 2026-09-26: the owner confirmed
-// raw/certificates/Certificado-BIG-School-*.pdf is the `aiinit` certificate,
-// so its plate landed. A new cell without a scan must be added here on purpose.
-const SCANLESS_ALLOW_LIST: string[] = [];
+// yet available" placeholder. `intel` and `proulex` (added 2026-12-18) are
+// waiting on their PDFs; remove each id here when its plate lands. A new cell
+// without a scan must be added here on purpose.
+const SCANLESS_ALLOW_LIST: string[] = ['intel', 'proulex'];
 
 describe('CERTIFICATIONS scan coverage', () => {
   it('every cell has a scan except the explicit allow-list', () => {
@@ -52,7 +52,11 @@ describe('english cell describes the real document (ICT training diploma)', () =
 
   it('no longer claims an English certificate anywhere, in either locale', () => {
     for (const lang of ['en', 'es'] as const) {
-      for (const text of [english.title[lang], english.labelMeta[lang], english.lightboxMeta[lang]]) {
+      for (const text of [
+        english.title[lang],
+        english.labelMeta[lang],
+        english.lightboxMeta[lang],
+      ]) {
         expect(text).not.toMatch(/English|Inglés/i);
       }
     }
@@ -99,8 +103,8 @@ describe('toefl cell describes the real document (SEP English diploma)', () => {
 });
 
 describe('Phase 4.2: every cert is localized', () => {
-  it('has non-empty title/labelMeta/lightboxMeta in both locales, for all 9 certs', () => {
-    expect(CERTIFICATIONS).toHaveLength(9);
+  it('has non-empty title/labelMeta/lightboxMeta in both locales, for all 11 certs', () => {
+    expect(CERTIFICATIONS).toHaveLength(11);
     for (const cert of CERTIFICATIONS) {
       for (const field of ['title', 'labelMeta', 'lightboxMeta'] as const) {
         expect(cert[field].en.length, `${cert.id}.${field}.en`).toBeGreaterThan(0);
@@ -122,6 +126,8 @@ describe('Phase 4.2: every cert is localized', () => {
     ['ai', 'DataCamp'],
     ['aiinit', 'MoureDev'],
     ['propadeutic', 'TecNM'],
+    ['intel', 'Intel'],
+    ['proulex', 'PROULEX'],
   ])('%s keeps the proper noun "%s" identical in both locales', (id, noun) => {
     const cert = CERTIFICATIONS_BY_ID[id];
     const en = `${cert.title.en} ${cert.labelMeta.en} ${cert.lightboxMeta.en}`;

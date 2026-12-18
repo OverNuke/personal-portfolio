@@ -146,11 +146,10 @@ describe.each(MOLECULAR_DOODLE_IDS)('%s doodle', (id) => {
 // boxes are derived from the real cell geometry + `computeLabelSizing`: each
 // label is centered on its cell's centroid with the measured width; the
 // half-heights below are conservative caps measured in Chromium at
-// 700/900/1400 (cert labels 67-97px tall, title 122-144px, eye images at
-// 0.73 of their width). Padding covers the +/-7px breathing jitter of the
+// 700/900/1400 (cert labels 67-97px tall, title 122-144px). Padding covers the +/-7px breathing jitter of the
 // centroids plus the boil.
 // ---------------------------------------------------------------------------
-const LABEL_HALF_HEIGHT = { cert: 52, title: 76, eyeRatio: 0.4 };
+const LABEL_HALF_HEIGHT = { cert: 52, title: 76 };
 const BREATHING_PAD = 14;
 
 function labelBoxes(height: number): Box[] {
@@ -159,12 +158,7 @@ function labelBoxes(height: number): Box[] {
   return computeCellGeometry(seeds, height, { gap: DEFAULT_GAP, roundness: DEFAULT_ROUNDNESS }).map(
     (cell) => {
       const w = sizing[cell.id].width;
-      const halfH =
-        cell.id === 'title'
-          ? LABEL_HALF_HEIGHT.title
-          : cell.id === 'count' || cell.id === 'span'
-            ? w * LABEL_HALF_HEIGHT.eyeRatio
-            : LABEL_HALF_HEIGHT.cert;
+      const halfH = cell.id === 'title' ? LABEL_HALF_HEIGHT.title : LABEL_HALF_HEIGHT.cert;
       return { x0: cell.cx - w / 2, x1: cell.cx + w / 2, y0: cell.cy - halfH, y1: cell.cy + halfH };
     },
   );

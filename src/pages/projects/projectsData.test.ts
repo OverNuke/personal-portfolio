@@ -16,6 +16,10 @@ describe('PROJECTS repository links', () => {
     expect(byId('p2').repo?.href).toBe('https://github.com/Sinhularity/acopiatech-app');
   });
 
+  it('points Ariadna at its repository under the OverNuke account', () => {
+    expect(byId('p4').repo?.href).toBe('https://github.com/OverNuke/Intel-Project-Module-04');
+  });
+
   it('keeps Odoo private: no repo link, private label present', () => {
     const odoo = byId('p3');
     expect(odoo.repo).toBeUndefined();
@@ -36,14 +40,15 @@ describe('PROJECTS repository links', () => {
 // that list on purpose). `tags` are proper nouns (tech names), also plain
 // strings, unchanged from before Phase 4.3.
 describe('PROJECTS mockup copy (en)', () => {
-  it('keeps the three projects in order', () => {
-    expect(PROJECTS.map((p) => p.id)).toEqual(['p1', 'p2', 'p3']);
+  it('keeps the four projects in order', () => {
+    expect(PROJECTS.map((p) => p.id)).toEqual(['p1', 'p2', 'p4', 'p3']);
   });
 
   it.each([
     ['p1', 'barbershop', 'web-dev final · 2025', ['Express', 'JavaScript', 'Docker', 'MySQL']],
     ['p2', 'acopiatech', 'routing · 2025', ['Flutter', 'Dart', 'Firebase', 'Maps API']],
     ['p3', 'odoo module', 'private · 2025', ['Odoo', 'Python', 'PostgreSQL']],
+    ['p4', 'ariadna', 'ai agent · 2026', ['Python', 'LangGraph', 'Gemini', 'MCP']],
   ])('%s keeps its name, meta line (en) and tags', (id, name, metaLine, tags) => {
     const project = byId(id);
     expect(project.name).toBe(name);
@@ -70,19 +75,28 @@ describe('PROJECTS mockup copy (en)', () => {
       'Document management module built for a local company, folded into their existing ERP.',
       'Giving maintenance and new features to a private codebase, with no public repository',
     ],
-  ])('%s keeps its title, description and annotation (en)', (id, title, description, annotation) => {
-    const project = byId(id);
-    expect(project.title.en).toBe(title);
-    expect(project.description.en).toBe(description);
-    expect(project.annotation.text.en).toBe(annotation);
-  });
+    [
+      'p4',
+      'Ariadna',
+      'IT help-desk agent on Cloud Run: free-text requests become classified ITIL tickets, and a person approves every one.',
+      'Priority is computed in code, the model can’t write: IT approves every ticket',
+    ],
+  ])(
+    '%s keeps its title, description and annotation (en)',
+    (id, title, description, annotation) => {
+      const project = byId(id);
+      expect(project.title.en).toBe(title);
+      expect(project.description.en).toBe(description);
+      expect(project.annotation.text.en).toBe(annotation);
+    },
+  );
 });
 
 // Phase 4.3: metaLine/eyebrowLabel/title/description/annotation.text/
 // photoAlt became `Localized<string>`.
 describe('Phase 4.3: every project is localized', () => {
   it('has non-empty metaLine/eyebrowLabel/title/description/annotation.text/photoAlt in both locales', () => {
-    expect(PROJECTS).toHaveLength(3);
+    expect(PROJECTS).toHaveLength(4);
     for (const project of PROJECTS) {
       expect(project.metaLine.en.length, `${project.id}.metaLine.en`).toBeGreaterThan(0);
       expect(project.metaLine.es.length, `${project.id}.metaLine.es`).toBeGreaterThan(0);
@@ -121,8 +135,8 @@ describe('Phase 4.3: every project is localized', () => {
     expect(byId('p2').title.es).toBe('Acopiatech');
   });
 
-  it('translates the generic English words in Odoo\'s title and the eyebrow labels', () => {
-    expect(byId('p3').title.es).toBe('Módulo Personalizado de Odoo');
+  it("translates the generic English words in Odoo's title and the eyebrow labels", () => {
+    expect(byId('p3').title.es).toBe('Módulo de Odoo');
     expect(byId('p1').eyebrowLabel.es).toBe('backend');
     expect(byId('p2').eyebrowLabel.es).toBe('móvil');
     expect(byId('p3').eyebrowLabel.es).toBe('módulo');
